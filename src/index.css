@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --c-bg: #00060a;
+  --c-panel: #010d14;
+  --c-panel2: #010f18;
+  --c-border: #0d3347;
+  --c-border-b: #1a5c7a;
+  --c-border-a: #0f4060;
+  --c-pri: #00d4ff;
+  --c-pri-dim: #007a99;
+  --c-pri-gho: #001f2e;
+  --c-text: #8ffcff;
+  --c-text-dim: #3a8a9a;
+  --c-text-med: #5ab8cc;
+  --c-white: #d8f8ff;
+  --c-dark: #000d14;
+  --c-bar-bg: #011520;
+
+  /* Fixed semantic status hues (never shifted with accent) */
+  --c-acc: #ff6b00;
+  --c-amb: #ffb547;
+  --c-green: #00ff88;
+  --c-green-d: #00aa55;
+  --c-red: #ff3355;
+
+  /* Live appearance controls */
+  --hud-glass: 0.55;
+  --hud-glow: 0.7;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Barlow", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar inside HUD panels */
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.hud-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: var(--c-border-a);
+}
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--c-pri-dim);
+}
+
+/* Scanline overlay (toggled by Appearance -> Scanlines) */
+.hud-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Corner bracket frame for overlays and HUD modules */
+.hud-panel {
+  position: relative;
+  background-color: color-mix(in srgb, var(--c-panel) calc(var(--hud-glass) * 92%), transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hud-panel-classic {
+  border: 1px solid var(--c-border-a);
+  background-color: color-mix(in srgb, var(--c-panel) calc(var(--hud-glass) * 95%), transparent);
+}
+
+.hud-panel-hud {
+  border: 1px solid color-mix(in srgb, var(--c-border-b) 55%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-pri) 22%, transparent);
+}
+
+/* Flash animation when a panel value updates */
+@keyframes hudBootIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hud-boot {
+  animation: hudBootIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hud-boot {
+    animation: none;
+  }
+}

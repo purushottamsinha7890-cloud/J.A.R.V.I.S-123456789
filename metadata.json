@@ -1,0 +1,6 @@
+{
+  "name": "Mark LVIII",
+  "description": "Personal AI assistant web HUD inspired by FatihMakes/Mark-LVIII, featuring the Arc Core, 3D Reactor, holographic avatar, live appearance customizer, voice & vision analysis, grounded search, memory, and background tasks.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
